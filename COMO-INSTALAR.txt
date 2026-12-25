@@ -1,0 +1,43 @@
+PHOTOSHOP (o nosso, antigo Remover Fundo e Cores) — como instalar em outro computador (Windows)
+
+1. Instale o Python 3.12 em https://www.python.org/downloads/ (na instalação, marque "Add python.exe to PATH").
+2. Extraia o backup (.zip) numa pasta, por exemplo D:\RemoverFundoCores.
+3. Dê dois cliques em "instalar.bat" e espere terminar (baixa as bibliotecas, uns 700 MB, só na primeira vez).
+4. Abra pelo atalho "Photoshop" que aparece na Área de Trabalho.
+
+Os modelos de IA já vão dentro do backup (pastas "modelo" e "modelos").
+Seus projetos ficam na pasta "projetos".
+Placa de vídeo: funciona em qualquer PC; se tiver placa compatível com DirectML, o HD fica bem mais rápido.
+
+
+VISUALIZADOR 3D
+
+Abra o app e clique em "Visualizador 3D", ao lado de "Projetos". A janela usa o Edge WebView2 do Windows e funciona sem internet, sem abrir o navegador e sem iniciar servidor.
+
+- Clique em "Abrir modelo" para importar arquivos .glb ou .gltf, ou arraste os arquivos para a janela.
+- Os modelos importados ficam em "modelos_3d" e aparecem na lista lateral nas próximas aberturas.
+- Em modelos .gltf, mantenha os arquivos .bin e as imagens na mesma pasta. Ao arrastar, inclua também esses arquivos de apoio.
+- Se um modelo não puder ser carregado, um PNG sem fundo com o mesmo nome será mostrado no lugar (por exemplo, "ave.glb" usa "ave.png").
+- O papagaio incluído é um modelo de exemplo CC0; sua licença está em "modelos_3d\papagaio.LICENCA.txt".
+
+Controles: arraste para girar; use a rodinha ou os botões + e - para zoom; use os botões inferiores para giros de 90° e 360°; dê duplo clique no modelo para restaurar. A lupa aproxima os detalhes, e os botões laterais ativam modo foco, dia/entardecer e pausa do balanço.
+
+Teclado: setas giram/inclinam; + e - controlam o zoom; 0 restaura; F alterna o modo foco; L muda a iluminação; P pausa o balanço; Esc sai do modo foco. O visualizador respeita a opção de reduzir animações do Windows.
+
+EXPLORAR ONLINE
+
+Clique em "Explorar online", abaixo de "Abrir modelo". Use a busca e os filtros de categoria e fonte; role a galeria para carregar mais modelos. Ao selecionar um item, a lateral mostra prévia animada, autor e licença. Clique em "Baixar para meus modelos" para salvar o GLB em "modelos_3d" e abri-lo no catálogo local.
+
+- Poly Haven funciona sem cadastro ou chave e oferece modelos CC0.
+- Poly Pizza e Sketchfab só aparecem depois de configurar suas credenciais em "visualizador_3d\config.json": preencha "api_key" em "polypizza" ou "access_token" em "sketchfab". Não compartilhe esse arquivo com suas chaves.
+- Motion Sites só aparece quando houver downloads diretos e autorizados configurados na lista "models" dentro de "motionsites", no mesmo arquivo. Cada entrada aceita "id", "name", "author", "license", "category", "thumbnail", "download" e "url". Nenhum modelo do site é copiado automaticamente.
+- Autor, licença, fonte e endereço de origem ficam no arquivo .json ao lado de cada GLB baixado e aparecem na ficha. Preserve os créditos exigidos por licenças CC-BY.
+- A internet é usada somente nessa aba. Sem conexão, ela mostra um aviso e permite tentar novamente; os modelos locais e todos os controles continuam funcionando offline.
+
+RESTAURAR FOTOS
+
+Abra ou cole uma fotografia, selecione-a e clique em "Restaurar foto" na barra inferior. A janela oferece três intensidades, limpeza de manchas e riscos finos, restauração opcional de rostos, ampliação 2x/4x e ajuste do tom de fotos P&B.
+
+Clique em "Restaurar (prévia)" e compare com "Ver antes"; use "Zoom 100%" e arraste para examinar os detalhes. "Aplicar na imagem" permite desfazer com Ctrl+Z. "Salvar cópia restaurada…" grava outro arquivo sem substituir a fotografia original.
+
+A restauração procura preservar a pessoa e os materiais da foto. Rostos e detalhes refinados por IA são estimativas; danos grandes ou partes perdidas não são inventados. Tudo roda localmente, sem enviar a foto para a internet.

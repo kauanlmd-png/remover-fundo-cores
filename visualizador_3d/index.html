@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Visualizador local de modelos 3D com rotação, zoom, iluminação e detalhes técnicos.">
+  <title>Visualizador 3D</title>
+  <script>document.documentElement.classList.add("js");</script>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <svg class="biblioteca-icones" aria-hidden="true" focusable="false">
+    <symbol id="i-cubo" viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/></symbol>
+    <symbol id="i-abrir" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h6"/></symbol>
+    <symbol id="i-busca" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></symbol>
+    <symbol id="i-mais" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M10.5 7.5v6M7.5 10.5h6m2.5 6 4.5 4.5"/></symbol>
+    <symbol id="i-menos" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M7.5 10.5h6m2.5 6 4.5 4.5"/></symbol>
+    <symbol id="i-expandir" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></symbol>
+    <symbol id="i-sol" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4"/></symbol>
+    <symbol id="i-lua" viewBox="0 0 24 24"><path d="M20 15.2A8.5 8.5 0 0 1 8.8 4 8.5 8.5 0 1 0 20 15.2Z"/></symbol>
+    <symbol id="i-esquerda" viewBox="0 0 24 24"><path d="m14.5 6-6 6 6 6"/></symbol>
+    <symbol id="i-direita" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1.7 7M4 4v6h6"/></symbol>
+    <symbol id="i-pausa" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7V5Z"/></symbol>
+    <symbol id="i-mao" viewBox="0 0 24 24"><path d="M8 11V5a2 2 0 0 1 4 0v5-7a2 2 0 0 1 4 0v8-5a2 2 0 0 1 4 0v8c0 4-2.5 7-7 7h-1c-3 0-5-1.5-7-4l-3-4a2 2 0 0 1 3-2l3 3"/></symbol>
+    <symbol id="i-arquivo" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6V3Z"/><path d="M14 3v5h4M9 13h6m-6 4h4"/></symbol>
+    <symbol id="i-medida" viewBox="0 0 24 24"><path d="m4 15 11-11 5 5L9 20l-5-5Z"/><path d="m12 7 2 2m-5 1 2 2m-5 1 2 2"/></symbol>
+    <symbol id="i-poligonos" viewBox="0 0 24 24"><path d="m12 3 8 6-3 10H7L4 9l8-6Z"/><path d="m4 9 8 4 8-4M12 13v6M7 19l5-16 5 16"/></symbol>
+    <symbol id="i-dimensoes" viewBox="0 0 24 24"><path d="M3 7h18v10H3zM7 7V4m0 13v3M17 7V4m0 13v3M3 12h18"/></symbol>
+    <symbol id="i-mesh" viewBox="0 0 24 24"><circle cx="5" cy="5" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="12" cy="19" r="2"/><path d="m6.5 6.5 4.5 10.5m1.5-10.5L17 6.5M7 5h10M6 6l-1 10m14-10 1 10"/></symbol>
+    <symbol id="i-local" viewBox="0 0 24 24"><path d="M3 6h7l2 2h9v11H3V6Z"/><path d="M7 13h10m-5-4v8"/></symbol>
+    <symbol id="i-alerta" viewBox="0 0 24 24"><path d="M12 3 2.5 20h19L12 3Z"/><path d="M12 9v5m0 3v.1"/></symbol>
+  </svg>
+
+  <main class="atlas" id="atlas" data-light="day">
+    <canvas id="gl" aria-hidden="true"></canvas>
+
+    <aside class="lateral" aria-label="Catálogo de modelos">
+      <div class="marca" data-reveal>
+        <svg aria-hidden="true"><use href="#i-cubo"/></svg>
+        <div><strong>Atlas 3D</strong><span>Modelos no dispositivo</span></div>
+      </div>
+      <button class="botao-principal" id="abrir-modelo" type="button" data-reveal>
+        <svg aria-hidden="true"><use href="#i-abrir"/></svg><span>Abrir modelo</span>
+      </button>
+      <button class="botao-online" id="abrir-online" type="button" data-reveal>
+        <svg aria-hidden="true"><use href="#i-busca"/></svg><span>Explorar online</span><span aria-hidden="true">↗</span>
+      </button>
+      <div class="cabecalho-lista" data-reveal><span>Modelos</span><span id="contagem">0 arquivos</span></div>
+      <nav class="lista-modelos" id="lista-modelos" aria-label="Modelos disponíveis" data-reveal></nav>
+      <section class="destaque" aria-label="Modelo selecionado" data-reveal>
+        <span>Selecionado</span>
+        <img src="../modelos_3d/papagaio.png" id="destaque-imagem" width="184" height="104" alt="">
+        <strong id="destaque-nome">Nenhum modelo</strong>
+        <p>Renderização local, sem enviar arquivos para a internet.</p>
+      </section>
+    </aside>
+
+    <section class="centro" aria-label="Palco do modelo">
+      <div class="abas" id="abas" role="tablist" aria-label="Escolher modelo" data-reveal></div>
+      <div class="palco" id="palco" tabindex="0" role="application" aria-label="Modelo 3D. Arraste para girar, use a rodinha para zoom e dê duplo clique para restaurar." data-reveal>
+        <div class="sombra" id="sombra" aria-hidden="true"></div>
+        <div class="carregando" id="carregando" role="status">
+          <span class="anel" aria-hidden="true"></span><span>Preparando o modelo…</span>
+        </div>
+        <img class="fallback" src="../modelos_3d/papagaio.png" id="fallback" alt="Prévia do modelo selecionado" hidden>
+        <div class="dica" id="dica"><svg aria-hidden="true"><use href="#i-mao"/></svg><span>Arraste para girar<br>Role para aproximar</span></div>
+        <div class="ferramentas" aria-label="Controles do modelo">
+          <button class="icone-botao" id="zoom-mais" type="button" aria-label="Aproximar" title="Aproximar (+)"><svg aria-hidden="true"><use href="#i-mais"/></svg></button>
+          <button class="icone-botao" id="zoom-menos" type="button" aria-label="Afastar" title="Afastar (-)"><svg aria-hidden="true"><use href="#i-menos"/></svg></button>
+          <button class="icone-botao" id="foco" type="button" aria-label="Modo foco" aria-pressed="false" title="Modo foco (F)"><svg aria-hidden="true"><use href="#i-expandir"/></svg></button>
+          <button class="icone-botao" id="luz" type="button" aria-label="Alternar dia e entardecer" aria-pressed="false" title="Dia ou entardecer (L)"><svg aria-hidden="true"><use href="#i-sol"/></svg></button>
+          <button class="icone-botao" id="pausa" type="button" aria-label="Pausar balanço" aria-pressed="false" title="Pausar balanço (P)"><svg aria-hidden="true"><use href="#i-pausa"/></svg></button>
+        </div>
+        <div class="giro" aria-label="Controles de giro">
+          <button id="girar-esquerda" type="button" aria-label="Girar 90 graus para a esquerda" title="Girar 90°"><svg aria-hidden="true"><use href="#i-esquerda"/></svg></button>
+          <button id="girar-360" type="button" aria-label="Girar 360 graus">360°</button>
+          <button id="girar-direita" type="button" aria-label="Girar 90 graus para a direita" title="Girar 90°"><svg aria-hidden="true"><use href="#i-direita"/></svg></button>
+        </div>
+        <button class="resetar" id="resetar" type="button" title="Restaurar posição (0)"><svg aria-hidden="true"><use href="#i-reset"/></svg><span>Restaurar</span></button>
+        <p class="legenda" id="legenda">Um modelo, todos os ângulos.</p>
+      </div>
+    </section>
+
+    <section class="informacoes" aria-label="Detalhes do modelo">
+      <div class="topo-info" data-reveal>
+        <label class="busca"><svg aria-hidden="true"><use href="#i-busca"/></svg><input id="busca" type="search" placeholder="Buscar modelos…" aria-label="Buscar modelos" autocomplete="off"></label>
+        <button class="icone-botao abrir-online-compacto" id="abrir-online-compacto" type="button" aria-label="Explorar online" title="Explorar online"><svg aria-hidden="true"><use href="#i-busca"/></svg></button>
+        <span class="offline" title="Nenhum recurso externo é carregado"><svg aria-hidden="true"><use href="#i-local"/></svg>Offline</span>
+      </div>
+      <article class="ficha" id="ficha" aria-live="polite" data-reveal>
+        <span class="tipo" id="tipo">Modelo 3D local</span>
+        <h1 id="nome">Atlas 3D</h1>
+        <div class="etiquetas"><span>Modelo 3D</span><span>Local</span><span id="estado-etiqueta">Pronto</span></div>
+        <p class="descricao" id="descricao">Abra um modelo ou arraste um arquivo para esta janela. A geometria e os materiais aparecem aqui sem nenhum upload.</p>
+        <h2>Detalhes do modelo</h2>
+        <dl class="dados">
+          <div><dt><svg aria-hidden="true"><use href="#i-arquivo"/></svg>Tamanho</dt><dd id="dado-tamanho">Pendente</dd></div>
+          <div><dt><svg aria-hidden="true"><use href="#i-poligonos"/></svg>Polígonos</dt><dd id="dado-poligonos">Pendente</dd></div>
+          <div><dt><svg aria-hidden="true"><use href="#i-dimensoes"/></svg>Dimensões</dt><dd id="dado-dimensoes">Pendente</dd></div>
+          <div><dt><svg aria-hidden="true"><use href="#i-mesh"/></svg>Meshes</dt><dd id="dado-meshes">Pendente</dd></div>
+          <div><dt><svg aria-hidden="true"><use href="#i-local"/></svg>Autor</dt><dd id="dado-autor">Não informado</dd></div>
+          <div><dt><svg aria-hidden="true"><use href="#i-arquivo"/></svg>Licença</dt><dd id="dado-licenca">Não informada</dd></div>
+        </dl>
+        <h2>Arquivo</h2>
+        <p class="caminho" id="caminho">modelos_3d</p>
+        <button class="closeup" id="closeup" type="button" aria-pressed="false" disabled>
+          <span class="lente"><img src="../modelos_3d/papagaio.png" id="lente-imagem" width="76" height="76" alt=""></span>
+          <span><strong>Lupa de detalhe</strong><small>Aproxime a geometria e as texturas.</small></span>
+          <svg aria-hidden="true"><use href="#i-direita"/></svg>
+        </button>
+      </article>
+    </section>
+
+    <section class="explorar" id="online" aria-label="Explorar modelos online" hidden>
+      <header class="explorar-topo">
+        <button class="voltar-online" id="fechar-online" type="button"><svg aria-hidden="true"><use href="#i-esquerda"/></svg>Meus modelos</button>
+        <div class="titulo-online"><span>Coleções abertas</span><strong>Explorar online</strong></div>
+        <span class="online-indicador"><i aria-hidden="true"></i>Internet somente nesta aba</span>
+      </header>
+      <div class="explorar-conteudo">
+        <section class="catalogo-online" aria-label="Galeria de modelos">
+          <div class="intro-online">
+            <div><span class="sobretitulo">Uma biblioteca sem fronteiras</span><h1>Encontre uma nova<br><em>perspectiva.</em></h1></div>
+            <p>Modelos gratuitos de acervos abertos.<br>Baixe uma vez, explore para sempre.</p>
+          </div>
+          <div class="filtros-online">
+            <label class="busca busca-online"><svg aria-hidden="true"><use href="#i-busca"/></svg><input id="busca-online" type="search" placeholder="Buscar cadeiras, plantas, animais…" aria-label="Buscar modelos online" autocomplete="off"></label>
+            <label class="select-online"><span class="sr-only">Fonte</span><select id="fonte-online" aria-label="Filtrar por fonte"></select><svg aria-hidden="true"><use href="#i-direita"/></svg></label>
+            <label class="select-online"><span class="sr-only">Categoria</span><select id="categoria-online" aria-label="Filtrar por categoria">
+              <option value="">Todas as categorias</option><option value="natureza">Natureza</option><option value="animais">Animais</option><option value="personagens">Personagens</option><option value="mobiliario">Mobiliário</option><option value="arquitetura">Arquitetura</option><option value="veiculos">Veículos</option><option value="objetos">Objetos</option>
+            </select><svg aria-hidden="true"><use href="#i-direita"/></svg></label>
+          </div>
+          <div class="resumo-online"><span id="resultado-online">Descobrindo modelos…</span><span>Licença indicada em cada modelo</span></div>
+          <div class="grade-online" id="grade-online" aria-live="polite"></div>
+          <div class="estado-online" id="estado-online" role="status" hidden></div>
+          <div class="sentinela-online" id="sentinela-online" aria-hidden="true"></div>
+        </section>
+        <aside class="detalhe-online" id="detalhe-online" aria-label="Detalhes do modelo online">
+          <div class="detalhe-vazio" id="detalhe-vazio"><svg aria-hidden="true"><use href="#i-cubo"/></svg><h2>Escolha algo<br>para explorar.</h2><p>Selecione um modelo da coleção para conhecer sua história.</p></div>
+          <div class="detalhe-preenchido" id="detalhe-preenchido" hidden>
+            <div class="preview-online" id="preview-online"><span class="orbita orbita-a" aria-hidden="true"></span><span class="orbita orbita-b" aria-hidden="true"></span><img id="preview-online-imagem" src="../modelos_3d/papagaio.png" alt="Prévia do modelo selecionado"><span class="preview-legenda"><i aria-hidden="true"></i>Prévia em movimento</span></div>
+            <div class="detalhe-texto"><span class="sobretitulo" id="online-fonte">Poly Haven</span><h2 id="online-nome"></h2><p id="online-categoria"></p>
+              <dl class="autoria-online"><div><dt>Criado por</dt><dd id="online-autor"></dd></div><div><dt>Licença de uso</dt><dd><span id="online-licenca"></span><small id="online-licenca-ajuda"></small></dd></div></dl>
+              <button class="botao-principal baixar-online" id="baixar-online" type="button"><svg aria-hidden="true"><use href="#i-mais"/></svg><span>Baixar para meus modelos</span></button>
+              <button class="botao-principal botao-externo-online" id="abrir-externo-online" type="button" hidden><svg aria-hidden="true"><use href="#i-direita"/></svg><span>Abrir no Motion Sites</span></button>
+              <p class="nota-download" id="nota-download-online">Salvo em <strong>modelos_3d</strong> e disponível offline.</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <div class="soltar" id="soltar" aria-hidden="true"><div><svg aria-hidden="true"><use href="#i-cubo"/></svg><strong>Solte para abrir</strong><span>Os arquivos ficam em modelos_3d</span></div></div>
+    <div class="aviso" id="aviso" role="alert" hidden><svg aria-hidden="true"><use href="#i-alerta"/></svg><span id="aviso-texto"></span><button id="fechar-aviso" type="button" aria-label="Fechar aviso">Fechar</button></div>
+    <noscript><p class="sem-js">Ative o JavaScript para renderizar os modelos 3D.</p></noscript>
+  </main>
+  <script src="lib/visualizador.js"></script>
+  <script src="online.js"></script>
+</body>
+</html>

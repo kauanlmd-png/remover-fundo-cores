@@ -1,0 +1,21 @@
+# Ambiente do Python (o instalar.bat recria)
+.venv/
+__pycache__/
+
+# Modelos de IA: passam do limite de 100 MB do GitHub (ver MODELOS-DE-IA.md)
+/modelo/
+/modelos/
+
+# Dados pessoais e de uso
+/projetos/
+/versoes-anteriores/
+*.log
+/ultimo_texto.json
+
+# Modelo 3D sem licença informada
+/modelos_3d/motion-kingfisher.*
+
+# Configuração local: pode guardar chaves e lista modelos 3D sem licença
+# (para usar, copie config.exemplo.json como config.json)
+/visualizador_3d/config.json
+/visualizador_3d/galeria-motionsites.html
