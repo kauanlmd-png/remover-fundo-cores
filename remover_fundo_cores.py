@@ -370,8 +370,6 @@ class App:
         self.botao_projetos = self._botao(rodape, "Projetos", self.abrir_continue_criando, PAINEL)
         self.botao_projetos.pack(side="left")
         self.botao_projetos.bind("<Button-3>", lambda _e: self.menu_projetos(), add="+")
-        self.botao_visualizador = self._botao(rodape, "Visualizador 3D", self.abrir_visualizador_3d, PAINEL)
-        self.botao_visualizador.pack(side="left", padx=(8, 0))
         self.botao_restaurar = self._botao(rodape, "Restaurar foto", self.abrir_restauracao, PAINEL)
         # Restaurar foto saiu do app (não prestava): o botão existe mas não aparece
         # Linha própria: a mensagem aparece inteira e nunca empurra os botões
@@ -446,13 +444,6 @@ class App:
 
     def _botao(self, pai, texto, acao, cor):
         return tema.botao(pai, texto, acao, cor)
-
-    def abrir_visualizador_3d(self):
-        try:
-            from visualizador_3d import abrir_em_processo
-            abrir_em_processo()
-        except Exception as erro:
-            self.avisar(f"Não consegui abrir o Visualizador 3D: {erro}", VERMELHO)
 
     def _botao_icone(self, pai, nome, dica, acao):
         escala = self.raiz.winfo_fpixels("1i") / 96.0

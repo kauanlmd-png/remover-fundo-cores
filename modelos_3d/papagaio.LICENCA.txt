@@ -1,8 +1,0 @@
-Modelo de exemplo: Low Poly Parrot
-Arquivo local: papagaio.glb
-Origem: https://grab3d.com/models/animals/low-poly-parrot/
-Download: https://grab3d.com/dl/low-poly-parrot/low-poly-parrot.glb
-Licença: CC0 1.0 Universal (domínio público)
-Texto da licença: https://creativecommons.org/publicdomain/zero/1.0/
-Uso pessoal e comercial permitido, sem obrigação de atribuição.
-O modelo foi renomeado localmente; seu conteúdo não foi modificado.
